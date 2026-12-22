@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medinaty | Hama Sidi Jekani</title>
+<meta name="description" content="Medinaty, la plateforme de réclamations citoyennes que j’ai conçue et développée en stage : application mobile, site web et API.">
+<meta property="og:title" content="Medinaty | Hama Sidi Jekani">
+<meta property="og:description" content="Application mobile, site web et API pour signaler et traiter les problèmes d’une commune.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#0f1538">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131a3f'/%3E%3Ccircle cx='11' cy='20' r='5' fill='%2382c8ff'/%3E%3Ccircle cx='21' cy='12' r='5' fill='%23ff8162'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="nav">
+  <div class="wrap">
+    <b><a href="index.html">Hama Sidi Jekani</a></b>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html#projets">Projets</a></li>
+        <li><a href="index.html#parcours">Parcours</a></li>
+        <li><a href="index.html#certifications">Certifications</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" class="study">
+  <div class="wrap">
+    <header class="intro" data-scene="7">
+      <h1>Medinaty</h1>
+      <p class="lead">Un habitant signale une fuite d’eau ou une panne d’éclairage depuis son téléphone. Le bon service la reçoit, la traite, et l’habitant suit chaque étape.</p>
+    </header>
+    <div class="shot"><img src="assets/medinaty-mobile.webp" width="1200" height="750" alt="Quatre écrans de l’application mobile Medinaty"></div>
+
+    <dl class="facts">
+      <div><dt>Mon rôle</dt><dd>Conception et développement, seul, de l’API à l’application mobile</dd></div>
+      <div><dt>Cadre</dt><dd>Projet de fin d’études, en stage chez SMART MS SA à Nouakchott, de mars à juin 2026</dd></div>
+      <div><dt>Technologies</dt><dd>Laravel 12, Angular 20, Flutter, MySQL, Firebase</dd></div>
+    </dl>
+
+    <section data-scene="1" data-x="1.25">
+      <h2>Le parcours d’une réclamation</h2>
+      <ol class="path">
+        <li><h3>L’habitant signale</h3><p>Il choisit une catégorie, décrit le problème et ajoute une photo, une vidéo ou un message audio. Sa position GPS devient une adresse lisible.</p></li>
+        <li><h3>L’API affecte</h3><p>Elle calcule la priorité et confie le dossier à un agent du service concerné. L’habitant et l’agent sont prévenus.</p></li>
+        <li><h3>L’agent traite</h3><p>Il ne voit que les dossiers de son service et fait avancer leur statut : en attente, en cours, résolue, fermée.</p></li>
+        <li><h3>La commune pilote</h3><p>Un tableau de bord montre le délai moyen de résolution, le taux par service et les dossiers ouverts depuis plus de sept jours.</p></li>
+      </ol>
+    </section>
+
+    <section data-scene="2">
+      <h2>Trois choix techniques</h2>
+      <div class="choices">
+        <article>
+          <h3>Des droits vérifiés par l’API</h3>
+          <p>Habitant, agent et administrateur n’ont pas accès aux mêmes dossiers. La règle est écrite une seule fois, côté serveur, et s’applique aux listes, aux fiches et aux statistiques.</p>
+        </article>
+        <article>
+          <h3>Un suivi en temps réel</h3>
+          <p>Quand un statut change, le site se met à jour sans recharger la page, grâce à un canal WebSocket privé. Sur mobile, une notification push prend le relais.</p>
+        </article>
+        <article>
+          <h3>Des alertes selon l’importance</h3>
+          <p>Chaque événement part en notification push. Le SMS est réservé aux changements de statut et aux dossiers urgents, et seulement si la personne l’a accepté.</p>
+        </article>
+      </div>
+      <div class="pair">
+        <figure><div class="shot"><img src="assets/medinaty-signaler.webp" width="1600" height="1000" loading="lazy" alt="Formulaire de signalement sur le site"></div><figcaption>Côté habitant : signaler un problème</figcaption></figure>
+        <figure><div class="shot"><img src="assets/medinaty-reclamations.webp" width="1600" height="1000" loading="lazy" alt="Liste des réclamations avec filtres et statuts"></div><figcaption>Côté commune : suivre les dossiers (données de démonstration)</figcaption></figure>
+      </div>
+    </section>
+
+    <section data-scene="0" data-x="1">
+      <h2>Ce que j’améliorerais</h2>
+      <ul class="next">
+        <li><h3>Répartir la charge</h3><p>Aujourd’hui, un dossier va toujours au premier agent du service. Il devrait aller au moins chargé.</p></li>
+        <li><h3>Tester davantage</h3><p>Les tests automatiques couvrent surtout le démarrage. Je commencerais par les droits d’accès.</p></li>
+        <li><h3>Classer avec l’IA</h3><p>Un modèle pourrait proposer la catégorie et l’urgence à partir du texte, en français ou en arabe, et repérer les doublons d’un même quartier.</p></li>
+      </ul>
+    </section>
+
+    <section class="end" data-scene="5">
+      <h2>Je cherche un stage en IA et Big Data</h2>
+      <div class="actions">
+        <a class="btn main" href="mailto:hamasidijekani1@gmail.com">M’écrire un email</a>
+        <a class="btn" href="assets/cv-hama-sidi-jekani.pdf">Voir mon CV</a>
+        <a class="btn" href="index.html#projets">Voir les autres projets</a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap">Hama Sidi Jekani, Rabat, 2026</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
