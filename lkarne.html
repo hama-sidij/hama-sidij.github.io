@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" class="charge histoire" data-app="lkarne" style="--ciel:#c3dcbd">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<title>L’karne | Hama Sidi Jekani</title>
+<meta name="description" content="L’karne, le carnet de crédit des boutiques en Mauritanie, sur iPhone, en français et en arabe.">
+<meta property="og:title" content="L’karne | Hama Sidi Jekani">
+<meta property="og:description" content="Une dette à la boutique, du cahier jusqu’au paiement.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hama-sidij.github.io/lkarne.html">
+<meta property="og:image" content="https://hama-sidij.github.io/assets/partage.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hama Sidi Jekani, étudiant ingénieur en IA et Big Data, avec ses applications sur trois iPhone et un MacBook">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c3dcbd">
+<link rel="icon" href="bureau/img/ic-lkarne.webp">
+<link rel="stylesheet" href="vitrine/polices.css">
+<link rel="preload" as="font" type="font/woff2" href="vitrine/polices/schibsted-latin.woff2" crossorigin>
+<link rel="stylesheet" href="vitrine/vitrine.css">
+<link rel="stylesheet" href="vitrine/histoire.css">
+<script type="importmap">{"imports":{"three":"./vitrine/moteur/three.module.min.js"}}</script>
+<link rel="modulepreload" href="vitrine/moteur/three.module.min.js">
+<link rel="modulepreload" href="vitrine/moteur/RoundedBoxGeometry.js">
+<link rel="modulepreload" href="vitrine/moteur/GLTFLoader.js">
+<link rel="preload" as="fetch" href="vitrine/modeles/telephone.bin" crossorigin>
+<link rel="modulepreload" href="vitrine/histoire-moteur.js">
+<link rel="modulepreload" href="vitrine/histoires/lkarne.js">
+<link rel="modulepreload" href="vitrine/histoires/textes-lkarne.js">
+<link rel="modulepreload" href="vitrine/histoires/textes.js">
+<link rel="modulepreload" href="vitrine/apps.js">
+<link rel="modulepreload" href="vitrine/ville.js">
+<link rel="modulepreload" href="vitrine/objets.js">
+<link rel="modulepreload" href="vitrine/studio.js">
+<link rel="modulepreload" href="vitrine/langues.js">
+<link rel="modulepreload" href="bureau/data.js">
+<link rel="modulepreload" href="bureau/textes.js">
+</head>
+<body>
+<canvas id="vue" aria-hidden="true"></canvas>
+<script>try { const p = JSON.parse(sessionStorage.pont || 'null'); delete sessionStorage.pont; if (p && Math.abs(p.l - innerWidth) < 40 && !location.hash) { const i = new Image(); i.id = 'pont'; i.alt = ''; i.src = p.i; document.body.append(i); delete p.i; window.pont = p; } } catch {}</script>
+<header id="haut"><a class="nom" href="index.html">Hama Sidi Jekani</a><nav id="nav"></nav><div class="langues"></div></header>
+<main></main>
+<script type="module" src="vitrine/histoire.js"></script>
+</body>
+</html>

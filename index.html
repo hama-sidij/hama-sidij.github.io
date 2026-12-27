@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="charge">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>Hama Sidi Jekani | IA, Big Data et développement</title>
 <meta name="description" content="Étudiant ingénieur en IA et Big Data à l’ISGA et développeur full stack et mobile. Projets, parcours et certifications.">
 <meta property="og:title" content="Hama Sidi Jekani | IA, Big Data et développement">
@@ -13,78 +13,45 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hama Sidi Jekani, étudiant ingénieur en IA et Big Data, devant son bureau avec un MacBook et un iPhone">
+<meta property="og:image:alt" content="Hama Sidi Jekani, étudiant ingénieur en IA et Big Data, avec ses applications sur trois iPhone et un MacBook">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e0f17">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d474c'/%3E%3Ccircle cx='16' cy='15' r='7' fill='%23ff8156'/%3E%3Cpath d='M0 20q8-5 16 0t16 0v4a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z' fill='%23e9e3d3'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&display=swap">
-<link rel="stylesheet" href="bureau/style.css">
+<meta name="theme-color" content="#efe7db">
+<link rel="stylesheet" href="vitrine/polices.css">
+<link rel="preload" as="font" type="font/woff2" href="vitrine/polices/schibsted-latin.woff2" crossorigin>
+<link rel="stylesheet" href="vitrine/demos.css">
+<link rel="stylesheet" href="vitrine/vitrine.css">
+<script type="importmap">{"imports":{"three":"./vitrine/moteur/three.module.min.js"}}</script>
+<link rel="modulepreload" href="vitrine/moteur/three.module.min.js">
+<link rel="modulepreload" href="vitrine/moteur/RoundedBoxGeometry.js">
+<link rel="modulepreload" href="vitrine/scene.js">
+<link rel="modulepreload" href="vitrine/moteur/GLTFLoader.js">
+<link rel="preload" as="fetch" href="vitrine/modeles/telephone.bin" crossorigin>
+<link rel="preload" as="fetch" href="vitrine/modeles/ordinateur.bin" crossorigin>
+<link rel="modulepreload" href="vitrine/objets.js">
+<link rel="modulepreload" href="vitrine/studio.js">
+<link rel="modulepreload" href="vitrine/portrait.js">
+<link rel="preload" as="image" href="vitrine/portrait.webp">
+<link rel="modulepreload" href="vitrine/apps.js">
+<link rel="modulepreload" href="vitrine/voyage.js">
+<link rel="modulepreload" href="vitrine/ville.js">
+<link rel="preload" as="fetch" href="vitrine/terres.json" crossorigin>
+<link rel="modulepreload" href="vitrine/langues.js">
 <link rel="modulepreload" href="bureau/data.js">
-<link rel="modulepreload" href="bureau/fond.js">
-<link rel="modulepreload" href="bureau/effets.js">
 <link rel="modulepreload" href="bureau/textes.js">
-<link rel="modulepreload" href="bureau/os.js">
-<link rel="modulepreload" href="bureau/contenu.js">
+<link rel="modulepreload" href="bureau/icones.js">
 <link rel="modulepreload" href="bureau/essais.js">
+<link rel="modulepreload" href="bureau/modele.js">
+<link rel="modulepreload" href="bureau/signature.js">
+<link rel="modulepreload" href="bureau/carte.js">
+<script>try { if (!location.hash && !matchMedia('(prefers-reduced-motion:reduce)').matches && !sessionStorage.vu) { document.documentElement.classList.add('entree'); sessionStorage.vu = 1; } } catch {}</script>
 </head>
 <body>
-<canvas id="scene" aria-hidden="true"></canvas>
-
-<main id="stage">
-  <header class="hero" id="hero">
-    <h1><canvas id="signature" width="2496" height="480" aria-hidden="true"></canvas><span>Hama Sidi Jekani</span></h1>
-    <p data-t="role">Étudiant ingénieur en IA et Big Data à l'ISGA. Je transforme des données en modèles, et des idées en applications.</p>
-    <nav aria-label="Accès rapide">
-      <button class="main" data-go data-t="voir">Voir mes projets</button>
-      <a href="assets/cv-hama-sidi-jekani.pdf" data-open="cv" data-t="cv">Mon CV</a>
-      <button data-open="contact" data-t="contact">Contact</button>
-    </nav>
-    <small id="hint">Chargement de la scène 3D…</small>
-  </header>
-
-  <section class="cap" id="cap1"><h2 data-t="cap1">Applications mobiles et web</h2><p data-t="cap1t">Swift et SwiftUI pour l'iPhone, Flutter pour iOS et Android, Angular, Next.js et Laravel pour le web.</p><button class="btn" id="versTel" data-t="ouvrirTel">Ouvrir l'iPhone</button></section>
-  <section class="cap" id="cap2"><h2 data-t="cap2">Études et certificats</h2><p data-t="cap2t">Cycle ingénieur en IA et Big Data à l'ISGA, à Rabat. Certificats d'IBM SkillsBuild et de Cisco Networking Academy.</p></section>
-
-  <section id="desk" aria-label="Mac">
-    <canvas id="wall" aria-hidden="true"></canvas>
-    <div class="bar">
-      <nav id="menus" aria-label="Menu"></nav>
-      <svg class="signal" viewBox="0 0 18 12" width="18" height="12" aria-hidden="true"><g fill="currentColor"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" width="3" height="12" rx="1"/></g></svg>
-      <button id="langue" aria-haspopup="menu" aria-expanded="false">FR</button>
-      <button id="bat" aria-label="Batterie" aria-expanded="false"><i></i><svg viewBox="0 0 26 12" width="26" height="12" aria-hidden="true"><rect x=".6" y=".6" width="21" height="10.8" rx="3.4" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.1"/><rect id="jauge" x="2.1" y="2.1" width="15" height="7.8" rx="2" fill="currentColor"/><path d="M23.5 4v4" stroke="currentColor" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-      <button id="wifi" aria-label="Wi-Fi" aria-expanded="false"><svg viewBox="0 0 20 15" width="19" height="14" aria-hidden="true"><path fill="currentColor" d="M10 14.6L7.3 11.5a3.8 3.8 0 0 1 5.4 0zM4.9 8.9a7.3 7.3 0 0 1 10.2 0l-1.5 1.7a5 5 0 0 0-7.2 0zM1.3 5a12.3 12.3 0 0 1 17.4 0l-1.5 1.7a10 10 0 0 0-14.4 0z"/></svg></button>
-      <button id="loupe" aria-label="Rechercher"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg></button>
-      <button id="centre" aria-label="Centre de contrôle" aria-expanded="false"><svg viewBox="0 0 20 16" width="18" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1" y="1" width="18" height="6" rx="3"/><circle cx="5" cy="4" r="1.5" fill="currentColor"/><rect x="1" y="9.5" width="18" height="6" rx="3"/><circle cx="15" cy="12.5" r="1.5" fill="currentColor"/></svg></button>
-      <button id="clock" aria-expanded="false"></button>
-    </div>
-    <div class="widgets">
-      <div class="w-date"><span id="w-jour"></span><b id="w-num"></b><span id="w-mois"></span></div>
-      <div class="w-heure"><span id="w-long"></span><b id="w-h"></b></div>
-    </div>
-    <div class="apps" id="apps"></div>
-    <button id="chercheur"><span>Rechercher</span></button>
-    <div id="fenetres" data-nu></div>
-    <div id="launch" data-nu><input type="search" autocomplete="off" spellcheck="false"><div></div></div>
-    <div class="dock" id="dock"></div>
-    <div id="coup" data-nu role="dialog"></div>
-    <button id="session" data-nu></button>
-    <p id="avis" role="status" data-nu></p>
-  </section>
-</main>
-
-<div id="haut"><div class="langues" role="group" aria-label="Langue"><button data-l="fr" lang="fr" aria-label="Français">FR</button><button data-l="en" lang="en" aria-label="English">EN</button><button data-l="ar" lang="ar">عربي</button></div><button id="mode"></button></div>
-<div id="tel" hidden><div><iframe title="iPhone"></iframe></div><button id="suivre" data-t="suivreMac" hidden></button><button id="poser" data-t="fermerTel"></button></div>
+<canvas id="vue" aria-hidden="true"></canvas>
+<header id="haut"><a class="nom" href="#accueil">Hama Sidi Jekani</a><nav id="nav"></nav><div class="langues"></div></header>
+<main></main>
+<dialog id="fiche"></dialog>
 <div id="carte" role="dialog" aria-modal="true"></div>
-<div id="menu" role="menu"></div>
-<div id="panneau" role="region" aria-label="Panneau"></div>
-<div id="spot" role="dialog" aria-modal="true"><div class="boite"><input type="search" autocomplete="off" spellcheck="false" enterkeyhint="go"><div class="res" role="listbox"></div></div></div>
-<div id="visite" role="region" aria-live="polite"><div class="pts" aria-hidden="true"></div><p></p><span><button></button><button></button><button></button></span></div>
-
-<noscript>
-  <p class="sans">Ce site a besoin de JavaScript. Vous pouvez quand même lire <a href="assets/cv-hama-sidi-jekani.pdf">mon CV</a>, la page <a href="medinaty.html">Medinaty</a>, mon <a href="https://github.com/hama-sidij">GitHub</a>, ou m’écrire à <a href="mailto:hamasidijekani1@gmail.com">hamasidijekani1@gmail.com</a>.</p>
-</noscript>
-<script type="module" src="bureau/app.js"></script>
+<script type="module" src="vitrine/vitrine.js"></script>
 </body>
 </html>
