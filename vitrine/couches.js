@@ -15,6 +15,13 @@ export const NOMS = {
   en: { ecran: 'The screen', ecrans: 'The screens', serveur: 'The server', donnees: 'The data', modeles: 'The models', traitement: 'The processing', data: 'Big Data and AI' },
   ar: { ecran: 'الشاشة', ecrans: 'الشاشات', serveur: 'الخادم', donnees: 'البيانات', modeles: 'النماذج', traitement: 'المعالجة', data: 'البيانات والذكاء' }
 };
+// tous les outils, rangés par rôle : une ligne chacun. Un nouvel outil s'ajoute ici.
+export const RANGS = [['ecrans', ['Flutter', 'Angular', 'SwiftUI', 'Next.js']], ['serveur', ['Laravel', 'Supabase']], ['donnees', ['MySQL', 'PostgreSQL', 'SwiftData']], ['big', ['Hadoop', 'Hive', 'Spark', 'Scala', 'Docker']], ['ia', ['Python', 'pandas', 'NumPy', 'scikit-learn', 'Matplotlib', 'Seaborn', 'Jupyter']]];
+export const ROLES = {
+  fr: { ecrans: 'Écrans', serveur: 'Serveur', donnees: 'Données', big: 'Big Data', ia: 'IA' },
+  en: { ecrans: 'Screens', serveur: 'Server', donnees: 'Data', big: 'Big Data', ia: 'AI' },
+  ar: { ecrans: 'الشاشات', serveur: 'الخادم', donnees: 'البيانات', big: 'البيانات الضخمة', ia: 'الذكاء الاصطناعي' }
+};
 export const TEINTE = (n, i) => ['#2f62de', '#d2405a', '#6b46e0'][i === n - 1 ? 2 : i];
 // les piles où sert un outil : [numéro de pile, numéro de couche]
 export const ou = outil => PILES.flatMap((p, i) => { const c = p.couches.findIndex(([, l]) => l.includes(outil)); return c >= 0 ? [[i, c]] : p.aussi?.includes(outil) ? [[i, 0]] : []; });
