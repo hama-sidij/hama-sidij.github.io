@@ -13,7 +13,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hama Sidi Jekani, étudiant ingénieur en IA et Big Data, avec ses applications sur trois iPhone et un MacBook">
+<meta property="og:image:alt" content="Hama Sidi Jekani, étudiant ingénieur en IA et Big Data, et son portrait en points de couleur">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d474c'/%3E%3Ccircle cx='16' cy='15' r='7' fill='%23ff8156'/%3E%3Cpath d='M0 20q8-5 16 0t16 0v4a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z' fill='%23e9e3d3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#efe7db">
@@ -34,21 +34,22 @@
 <link rel="preload" as="image" href="vitrine/portrait.webp">
 <link rel="modulepreload" href="vitrine/apps.js">
 <link rel="modulepreload" href="vitrine/voyage.js">
-<link rel="modulepreload" href="vitrine/ville.js">
-<link rel="preload" as="fetch" href="vitrine/terres.json" crossorigin>
+<link rel="modulepreload" href="vitrine/points.js">
+<link rel="modulepreload" href="vitrine/couches.js">
+<link rel="modulepreload" href="vitrine/questions.js">
+
 <link rel="modulepreload" href="vitrine/langues.js">
 <link rel="modulepreload" href="bureau/data.js">
 <link rel="modulepreload" href="bureau/textes.js">
 <link rel="modulepreload" href="bureau/icones.js">
 <link rel="modulepreload" href="bureau/essais.js">
-<link rel="modulepreload" href="bureau/modele.js">
 <link rel="modulepreload" href="bureau/signature.js">
 <link rel="modulepreload" href="bureau/carte.js">
-<script>try { if (!location.hash && !matchMedia('(prefers-reduced-motion:reduce)').matches && !sessionStorage.vu) { document.documentElement.classList.add('entree'); sessionStorage.vu = 1; } } catch {}</script>
+<script>try { if (!location.hash && !matchMedia('(prefers-reduced-motion:reduce)').matches && !document.referrer.startsWith(location.origin + '/')) document.documentElement.classList.add('entree'); } catch {}</script>
 </head>
 <body>
 <canvas id="vue" aria-hidden="true"></canvas>
-<header id="haut"><a class="nom" href="#accueil">Hama Sidi Jekani</a><nav id="nav"></nav><div class="langues"></div></header>
+<header id="haut"><a class="nom" href="#accueil"><i class="tour" aria-hidden="true"><b>HS</b></i><span>Hama Sidi Jekani</span></a><button class="ici" aria-expanded="false" aria-controls="nav"><span>Menu</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><nav id="nav" class="vivante"></nav><div class="langues"></div></header>
 <main></main>
 <dialog id="fiche"></dialog>
 <div id="carte" role="dialog" aria-modal="true"></div>

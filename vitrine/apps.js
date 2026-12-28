@@ -3,7 +3,8 @@
 //   1. bureau/data.js   : une ligne dans P (id, nom, couleur, icône, captures) ;
 //   2. bureau/textes.js : ses textes dans projets, en français, anglais et arabe ;
 //   3. bureau/img/      : ic-nouvelle.webp (icône) et ac-nouvelle.webp (sa page d'accueil) ;
-//   4. ici              : une ligne dans APPS. Le menu, la 3D, le parcours et la caméra s'adaptent tout seuls.
+//   4. vitrine/couches.js : une ligne dans PILES (de quoi l'application est faite) ;
+//   5. ici              : une ligne dans APPS. Le menu, la 3D, le parcours et la caméra s'adaptent tout seuls.
 // En option : une démonstration (bureau/essais.js), des objets autour (DECORS dans objets.js),
 // une histoire (nouvelle.html, histoires/nouvelle.js et histoires/textes-nouvelle.js, puis histoire: true ici).
 //
