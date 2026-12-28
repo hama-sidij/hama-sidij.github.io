@@ -12,3 +12,19 @@ export function studio(ren, mobile) {
   const eclairer = k => { ambiance.intensity = mix(.1, .8, k); lampes.forEach(l => l.intensity = mix(.02, 2.3 / NL, k)); scene.environmentIntensity = mix(.05, .55, k); }; eclairer(1);
   return { scene, eclairer, lampes, teindre: c => { mSol.color.copy(c); fond.copy(c); }, suivre: x => lampes.forEach(l => { l.target.position.set(x, 0, 0); l.position.copy(l.userData.d); l.position.x += x; }), alleger: () => lampes.forEach((l, i) => { if (i) l.castShadow = false; }) };
 }
+
+// La finesse de l'image. Au départ, celle de l'écran (jusqu'à 3 points par pixel sur téléphone). Si l'appareil a du mal, on baisse d'un cran.
+// Si baisser ne change rien (un iPhone en économie d'énergie reste à 30 images par seconde), on rend toute la finesse et on n'y touche plus.
+export function finesse(mobile, alleger, changer) {
+  let cran = 0, essai = 0, fini = false, der = 0, T50 = [];
+  return {
+    ratio(l, h) { const d = devicePixelRatio || 1, max = mobile ? Math.min(d, 3, Math.max(2, Math.sqrt(4e6 / (l * h)))) : Math.min(d, 2); return cran ? mobile ? Math.min(max, cran > 1 ? 1.5 : 2) : max * (cran > 1 ? .55 : .75) : max; },
+    cran: () => cran,
+    mesurer(ms, actif) {
+      const d = ms - der; der = ms; if (fini || !actif || d > 250) return; if (T50.push(d) < 50) return;
+      const m = T50.sort((a, b) => a - b)[25]; T50 = [];
+      if (essai && m > essai * .85) { cran = 0; fini = true; changer(); return; }
+      essai = 0; if (m > 27 && cran < 2) { essai = m; if (++cran === 2) alleger(); changer(); }
+    }
+  };
+}

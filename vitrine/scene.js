@@ -3,7 +3,7 @@ import * as T from 'three';
 import { charger, std, boite, toile, plaque, image, doux, mix, ecran, telephone, portable, socle, DECORS, ETAPES } from './objets.js';
 import { APPS } from './apps.js';
 import { voyage, LIEUX, VILLES, ETAPES_VILLES, SOL, ZM } from './voyage.js';
-import { studio } from './studio.js';
+import { studio, finesse } from './studio.js';
 import { portrait } from './portrait.js';
 import { couches } from './couches.js';
 import { nuage, signature, hasard, degrade } from './points.js';
@@ -49,7 +49,7 @@ export async function creer(canvas, { role, langue = 'fr', sens = 1, clic, entre
   // l'entrée : les points écrivent le nom, puis forment le visage
   let intro = entree ? 0 : 9, vite = 1, prevenu = !entree; if (!entree) moi.sauter(1.2);
 
-  let W = 1, Ht = 1, haut = false, etapes = [], p = 0, but = 0, px = 0, py = 0, mx = 0, my = 0, vivant = true, avant = 0, lent = 0, survol = null, bas = [], zoom = null, prise = null, seq = 0, boiteR = null;
+  let W = 1, Ht = 1, haut = false, etapes = [], p = 0, but = 0, px = 0, py = 0, mx = 0, my = 0, vivant = true, avant = 0, survol = null, bas = [], zoom = null, prise = null, seq = 0, boiteR = null;
   const calculer = () => {
     const a = id => appareils.find(q => q.id === id), v = (d, ry, el, dist, dx, dy) => ({ t: new T.Vector3(d.x, d.base + d.cy, d.z), ry, el, dist, dx: dx * sens, dy }), k = Math.max(1, 1.5 / (W / Ht)), R = W / Ht, vide = { t: new T.Vector3((XM + XC) / 2, 9, 0), ry: 0, el: 0, dist: 11, dx: 0, dy: 0 }, cote = i => i % 2 ? -.2 : .2;
     // téléphone : l'objet se place dans l'espace libre sous le texte
@@ -62,7 +62,7 @@ export async function creer(canvas, { role, langue = 'fr', sens = 1, clic, entre
     // sur un écran étroit, les décors se rapprochent
     decors.forEach(d => { d.o.position.x = d.a.x + d.dx * (haut ? .86 : 1); });
   };
-  const taille = () => { W = innerWidth; Ht = canvas.clientHeight || innerHeight; haut = W / Ht < .85; ren.setPixelRatio(Math.min(devicePixelRatio || 1, 2) * (lent > 1 ? .55 : lent ? .75 : 1)); ren.setSize(W, Ht, false); cam.aspect = W / Ht; calculer(); canvas.dataset.vide = ''; };
+  const fin = finesse(mobile, alleger, () => taille()), taille = () => { W = innerWidth; Ht = canvas.clientHeight || innerHeight; haut = W / Ht < .85; ren.setPixelRatio(fin.ratio(W, Ht)); ren.setSize(W, Ht, false); cam.aspect = W / Ht; calculer(); canvas.dataset.vide = ''; };
   const rayon = new T.Raycaster(), souris = new T.Vector2(), viser = e => { if (zoom) return null; souris.set(e.clientX / W * 2 - 1, 1 - e.clientY / Ht * 2); rayon.setFromCamera(souris, cam); let o = rayon.intersectObjects(appareils.filter(a => a.e > .6).map(a => a.g), true)[0]?.object; while (o && !o.userData.id) o = o.parent; return o ? appareils.find(a => a.id === o.userData.id) : null; };
   const dehors = e => e.target.closest?.('a,button,dialog,.libre,#carte,#haut');
   // tourner un appareil avec le doigt ou la souris
@@ -103,7 +103,7 @@ export async function creer(canvas, { role, langue = 'fr', sens = 1, clic, entre
     if (zoom?.ouvre && zoom.k === 1 && zoom.fini) { const f = zoom.fini; zoom.fini = null; f(); } if (zoom && !zoom.ouvre && !zoom.k) { const f = zoom.fini; zoom = null; f?.(); }
   };
   // si l'appareil a du mal, on baisse un peu la finesse
-  let n = 0, somme = 0, der = 0; const mesurer = ms => { if (der && ms - der < 250 && vivant && intro === 9) { somme += ms - der; if (++n === 50) { if (somme / 50 > 27 && lent < 2) { lent++; if (lent === 2) alleger(); taille(); } n = somme = 0; } } der = ms; };
+  const mesurer = ms => fin.mesurer(ms, vivant && intro === 9);
   taille(); addEventListener('resize', taille); cam.position.set(0, 3, 12); await Promise.all([ren.compileAsync(scene, cam), ren.compileAsync(devant, camD)]); for (const S of [scene, devant]) S.traverse(o => { for (const m of [o.material].flat()) for (const k of ['map', 'bumpMap', 'emissiveMap']) if (m?.[k]?.image) ren.initTexture(m[k]); }); ren.setAnimationLoop(ms => { dessiner(ms); mesurer(ms); });
   return {
     // une image de la scène, pour que la page suivante commence exactement ici
@@ -111,6 +111,6 @@ export async function creer(canvas, { role, langue = 'fr', sens = 1, clic, entre
     aller: x => { but = x; }, sauter: x => { p = but = x; }, vivre: v => { vivant = v; canvas.dataset.vide = ''; }, passer: () => { if (intro < 9) { vite = 7; } }, places: (b, r) => { bas = b; boiteR = r; calculer(); }, ouvrirPile: (i, c) => pil.choisir(i, c),
     entrer: (id, rect) => new Promise(ok => { const a = appareils.find(q => q.id === id); a.elan = 0; a.tour += doux(0, 1, a.vire) * 6.2832; a.vire = 0; a.la = true; a.tour = Math.atan2(Math.sin(a.tour), Math.cos(a.tour)); if (Math.abs(but - a.n) > .3) { p = but = a.n; } E[id].suivre(9, true); survol = null; document.documentElement.style.cursor = ''; zoom = { id, f: a.corps.userData.ecran, rect, k: 0, ouvre: true, fini: ok, n: ++seq }; }),
     cadrer: r => { if (zoom) { zoom.rect = r; vivant = true; requestAnimationFrame(() => requestAnimationFrame(() => { if (zoom?.k === 1) vivant = false; })); } }, sortir: () => new Promise(ok => { vivant = true; if (!zoom) return ok(); zoom.ouvre = false; zoom.fini = ok; }),
-    sansEntree: () => { if (intro < .2) { intro = 9; eclairer(1); } }, format: id => { const [l, h] = appareils.find(q => q.id === id).corps.userData.ecran.userData.taille; return h / l; }, langue: (r, s, l) => { sens = s; for (const e of Object.values(E)) e.langue(l); carte.langue(l); pil.langue(l); dessinerCarte(r); calculer(); canvas.dataset.vide = ''; }, etat: () => ({ vire: Math.max(...appareils.map(a => a.vire)), p: +p.toFixed(3), but, intro, lent, zoom: zoom && zoom.k, tours: Object.fromEntries(appareils.filter(a => Math.abs(a.tour) > .05).map(a => [a.id, +a.tour.toFixed(2)])), visibles: appareils.filter(a => a.e > .6).map(a => a.id) })
+    sansEntree: () => { if (intro < .2) { intro = 9; eclairer(1); } }, format: id => { const [l, h] = appareils.find(q => q.id === id).corps.userData.ecran.userData.taille; return h / l; }, langue: (r, s, l) => { sens = s; for (const e of Object.values(E)) e.langue(l); carte.langue(l); pil.langue(l); dessinerCarte(r); calculer(); canvas.dataset.vide = ''; }, etat: () => ({ vire: Math.max(...appareils.map(a => a.vire)), p: +p.toFixed(3), but, intro, lent: fin.cran(), ratio: ren.getPixelRatio(), zoom: zoom && zoom.k, tours: Object.fromEntries(appareils.filter(a => Math.abs(a.tour) > .05).map(a => [a.id, +a.tour.toFixed(2)])), visibles: appareils.filter(a => a.e > .6).map(a => a.id) })
   };
 }

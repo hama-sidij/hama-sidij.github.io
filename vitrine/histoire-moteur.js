@@ -2,7 +2,7 @@
 // Chaque fichier de histoires/ décrit ses scènes ; ici, la caméra, le téléphone de départ et la fiche qui voyage.
 import * as T from 'three';
 import { charger, std, boite, toile, plaque, doux, mix, image, FONT, telephone, portable, socle } from './objets.js';
-import { studio } from './studio.js';
+import { studio, finesse } from './studio.js';
 const TAN = 2 * Math.tan(14 * Math.PI / 180), HT = 2.1, V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
 export const rebond = x => { x = Math.min(1, Math.max(0, x)); return x >= 1 ? 1 : 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2; };
 const couvrir = (g, i, w, h, dx = 0) => { const s = Math.max(w / i.width, h / i.height); g.drawImage(i, (w - i.width * s) / 2 + dx, h - i.height * s, i.width * s, i.height * s); };
@@ -11,7 +11,7 @@ export const police = (n, t) => `${n} ${t}px ${FONT}`;
 export async function creer(canvas, { histoire, langue, textes, sens = 1, pont, flips = [] }) {
   const mobile = matchMedia('(pointer:coarse)').matches, ren = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }), { scene, eclairer, teindre, suivre, alleger } = studio(ren, mobile), cam = new T.PerspectiveCamera(28, 1, .05, 90);
   await charger(); const D = histoire.depart, X = histoire.X, N = X.length - 1, FIN = 2 * (N + 1), sortants = [], lueurs = [], alu = std('#e4e2de', .3, .72), ordi = D.type === 'ordi';
-  let W = 1, Ht = 1, haut = false, etapes = [], plan = [], bas = [], but = 1, U = 1, vivant = true, avant = 0, lent = 0, mx = 0, my = 0, px = 0, py = 0, role = 0, vide = false, heure = pont ? pont.s : 2.4, gele = !!pont, glisse = pont ? 1 : 0, L = langue, TX = textes;
+  let W = 1, Ht = 1, haut = false, etapes = [], plan = [], bas = [], but = 1, U = 1, vivant = true, avant = 0, mx = 0, my = 0, px = 0, py = 0, role = 0, vide = false, heure = pont ? pont.s : 2.4, gele = !!pont, glisse = pont ? 1 : 0, L = langue, TX = textes;
   if (pont && !pont.tactile) { px = mx = pont.x; py = my = pont.y; }
   const teintes = [...histoire.teintes, '#ece2d5'].map(c => new T.Color(c));
 
@@ -46,7 +46,7 @@ export async function creer(canvas, { histoire, langue, textes, sens = 1, pont, 
     const z = (n, x, y, zz, ry, el, h, l) => { const b = Math.min(.74, (n || !pont ? bas[n] || Ht * .42 : mix(bas[0], pont.bas, glisse)) / Ht + .012), libre = 1 - b, dist = Math.max(h / TAN / libre, l / TAN / R); return { t: V(x, y, zz), ry, el, dist, dx: 0, dy: b + mix(Math.min(libre / 2, h / TAN / dist * .62), libre / 2, n ? .55 : 0) - (ordi && !n ? .5 : .48) }; };
     etapes = histoire.cadres({ haut, k, v, z, X, sens }); etapes.push({ t: V(X[N] + 8, 9, 0), ry: 0, el: 0, dist: 11, dx: 0, dy: 0 }); plan = C.plan({ V, X, haut, sens }); sortants.forEach(q => { if (!q.n && q.x) q.o.position.x = q.x * (haut ? .86 : 1); }); acteurs.placer?.({ haut, sens });
   };
-  const taille = () => { W = innerWidth; Ht = canvas.clientHeight || innerHeight; haut = W / Ht < .85; ren.setPixelRatio(Math.min(devicePixelRatio || 1, 2) * (lent > 1 ? .55 : lent ? .75 : 1)); ren.setSize(W, Ht, false); cam.aspect = W / Ht; calculer(); vide = false; };
+  const fin = finesse(mobile, alleger, () => taille()), taille = () => { W = innerWidth; Ht = canvas.clientHeight || innerHeight; haut = W / Ht < .85; ren.setPixelRatio(fin.ratio(W, Ht)); ren.setSize(W, Ht, false); cam.aspect = W / Ht; calculer(); vide = false; };
   addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { mx = e.clientX / W - .5; my = e.clientY / Ht - .5; } });
   const T0 = V(), teinte = new T.Color(), place = u => { const n = Math.min(N + 1, Math.floor(u / 2)), r = u - n * 2; return r < 1 ? [n, r] : [n + r - 1, 1]; };   // [étape, avancée dans l'étape]
   const dessiner = ms => {
@@ -65,7 +65,7 @@ export async function creer(canvas, { histoire, langue, textes, sens = 1, pont, 
     const n = Math.min(N, Math.floor(p)), k = doux(0, 1, p - n), A = etapes[n], B = etapes[n + 1]; teinte.lerpColors(teintes[n], teintes[n + 1], doux(.2, .8, p - n)); teindre(teinte);
     T0.lerpVectors(A.t, B.t, k); const ry = mix(A.ry, B.ry, k) + px * .09, el = mix(A.el, B.el, k) - py * .03, di = mix(A.dist, B.dist, k) + Math.sin(k * Math.PI) * 1.3, sx = mix(A.dx, B.dx, k), sy = mix(A.dy, B.dy, k); cam.position.set(T0.x + Math.sin(ry) * Math.cos(el) * di, T0.y + Math.sin(el) * di, T0.z + Math.cos(ry) * Math.cos(el) * di); cam.lookAt(T0); suivre(T0.x); cam.near = 1.6; cam.setViewOffset(W, Ht, -sx * W, -sy * Ht, W, Ht); ren.render(scene, cam);
   };
-  let n = 0, somme = 0, der = 0; const mesurer = ms => { if (der && ms - der < 250 && vivant) { somme += ms - der; if (++n === 50) { if (somme / 50 > 27 && lent < 2) { lent++; if (lent === 2) alleger(); taille(); } n = somme = 0; } } der = ms; };
+  const mesurer = ms => fin.mesurer(ms, vivant);
   taille(); addEventListener('resize', taille); await ren.compileAsync(scene, cam); scene.traverse(o => { for (const m of [o.material].flat()) for (const k of ['map', 'bumpMap', 'emissiveMap']) if (m?.[k]?.image) ren.initTexture(m[k]); });
-  return { photo: () => { ren.render(scene, cam); return canvas.toDataURL('image/jpeg', .82); }, degeler: () => { gele = false; }, demarrer: () => ren.setAnimationLoop(ms => { dessiner(ms); mesurer(ms); }), aller: u => { but = u; }, sauter: u => { U = but = u; }, places: b => { bas = b; calculer(); }, role: r => { role = r; }, langue: (l, t, s) => { L = l; TX = t; sens = s; ecrireFiche(); etiquettes.forEach(f => f()); acteurs.langue?.(); calculer(); vide = false; }, etat: () => ({ U: +U.toFixed(3), but, lent, stat, role, appels: ren.info.render.calls, triangles: ren.info.render.triangles }) };
+  return { photo: () => { ren.render(scene, cam); return canvas.toDataURL('image/jpeg', .82); }, degeler: () => { gele = false; }, demarrer: () => ren.setAnimationLoop(ms => { dessiner(ms); mesurer(ms); }), aller: u => { but = u; }, sauter: u => { U = but = u; }, places: b => { bas = b; calculer(); }, role: r => { role = r; }, langue: (l, t, s) => { L = l; TX = t; sens = s; ecrireFiche(); etiquettes.forEach(f => f()); acteurs.langue?.(); calculer(); vide = false; }, etat: () => ({ U: +U.toFixed(3), but, lent: fin.cran(), stat, role, appels: ren.info.render.calls, triangles: ren.info.render.triangles }) };
 }

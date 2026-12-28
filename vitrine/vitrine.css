@@ -40,7 +40,7 @@ dl>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 90
 /* la page d'accueil, avant la démonstration */
 .seuil{position:absolute;inset:0;z-index:2;padding:0;border:0;background:var(--c);overflow:hidden;cursor:pointer;outline:0;direction:ltr;transition:opacity .4s,transform .5s cubic-bezier(.3,0,.2,1)}.seuil img{position:absolute;max-width:none;display:block}.seuil i{position:absolute;width:64px;height:64px;margin:-32px;border-radius:50%;background:#ffffff59;box-shadow:0 0 0 2px #fff,0 0 0 4px #00000038;animation:appui 1.7s infinite}.seuil:focus-visible i{box-shadow:0 0 0 3px #fff,0 0 0 7px #dd7146}@keyframes appui{0%{transform:scale(.55);opacity:0}35%{transform:scale(.8);opacity:1}100%{transform:scale(1.35);opacity:0}}
 .seuil.parti{opacity:0;transform:scale(1.12);pointer-events:none}.plein .ecr>.x{position:absolute;z-index:3;top:9px;inset-inline-end:14px;background:#17181bb3;color:#fff}
-#suite .credit{font-size:14px;line-height:1.5;padding-top:0;padding-bottom:40px;opacity:.75}.credit a{text-decoration:underline;text-underline-offset:2px}
+#suite .credit{font-size:13px;line-height:1.5;padding-top:0;padding-bottom:22px;text-align:center;opacity:.6}.credit a{display:inline-block;padding:10px 14px;text-decoration:none}
 /* l'entrée */
 html.entree{background:#fbf6f0}.entree .mot,.entree #haut{opacity:0!important}.entree .mot *,.entree #haut *,.dedans .mot *,.dedans #haut *{pointer-events:none!important}.entree #vue{transition-duration:.3s}
 /* les compétences, ouvertes en couches */
