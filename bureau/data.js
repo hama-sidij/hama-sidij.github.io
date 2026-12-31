@@ -2,7 +2,7 @@
 import { icones } from './icones.js';
 import { T } from './textes.js';
 export const GH = 'https://github.com/hama-sidij', LI = 'https://www.linkedin.com/in/hama-sidi-jekani-5501133b8/', CV = 'assets/cv-hama-sidi-jekani.pdf', MAIL = 'hamasidijekani1@gmail.com', CREDLY = 'https://www.credly.com/go/bmz0Ivn8';
-export const PHOTO = 'bureau/img/moi.webp';   // la photo de Hama ; vide, les initiales « HS » la remplacent
+export const PHOTO = 'bureau/img/moi-face.webp';   // la photo de Hama ; vide, les initiales « HS » la remplacent
 // le portrait rond, ou les initiales tant qu'il n'y a pas de photo
 export const rond = (cl = '') => PHOTO ? `<img class="rond moi ${cl}" src="${PHOTO}" alt="Hama Sidi Jekani">` : `<span class="rond moi ${cl}">HS</span>`;
 const P = [

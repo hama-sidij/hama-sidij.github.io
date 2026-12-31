@@ -1,9 +1,9 @@
 // L'accueil : les points écrivent le nom, deviennent le visage, puis les couches d'une application, puis le premier téléphone.
 import * as T from 'three';
 import { lis, hasard, degrade, signature } from './points.js';
-const N = 250, D = 9.2, L = 4;                                                // points par ligne, distance à la caméra, largeur du portrait
+const N = 320, D = 9.2, L = 4;                                                // points par ligne, distance à la caméra, largeur du portrait
 export async function portrait(racine, arriere, cam) {   // racine et arriere : ce qui reste collé à la caméra, devant et derrière les couches
-  const im = new Image(); im.src = 'vitrine/portrait-buste.webp'; await im.decode(); const NH = im.height, c = document.createElement('canvas'); c.width = N; c.height = NH;
+  const im = new Image(); im.src = 'vitrine/portrait-face.webp'; await im.decode(); const NH = im.height, c = document.createElement('canvas'); c.width = N; c.height = NH;
   const k = c.getContext('2d', { willReadFrequently: true }); k.drawImage(im, 0, 0, N, NH); const X = k.getImageData(0, 0, N, NH).data, haut = L * NH / N;
   // le relief suit une image adoucie : les détails fins (lunettes, yeux) ne dispersent pas les points
   const lu = (x, y) => { let s = 0, n = 0; for (let j = Math.max(0, y - 3); j <= Math.min(NH - 1, y + 3); j++) for (let i = Math.max(0, x - 3); i <= Math.min(N - 1, x + 3); i++) { const o = (j * N + i) * 4; if (X[o + 3] < 130) continue; s += X[o] * .3 + X[o + 1] * .59 + X[o + 2] * .11; n++; } return s / n / 255; };
