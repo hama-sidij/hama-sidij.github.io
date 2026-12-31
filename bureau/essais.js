@@ -27,8 +27,8 @@ export const essais = {
   mawjoud(c, T) {
     const M = minuteurs(); let k = 0;
     const depart = () => { M.stop(); c.innerHTML = `<div class="mj"><b class="q">${T.besoin}</b><div class="puces">${T.metiers.map((x, i) => `<button data-k="${i}" aria-pressed="${i === k}">${x}</button>`).join('')}</div><button class="gros envoi">${T.envoyer}</button><div class="offres" aria-live="polite"></div></div>`; };
-    const envoyer = () => { const o = c.querySelector('.offres'); c.querySelector('.envoi').disabled = true; o.innerHTML = `<p class="radar"><i></i><i></i><i></i>${T.cherche}</p>`; const prix = [[600, 850, 500], [700, 550, 900], [400, 650, 500]][k];
-      M.dans(() => { o.innerHTML = ''; prix.forEach((p, i) => M.dans(() => el(`<div class="offre"><span class="rond">${T.metiers[k][0]}</span><span><b>${T.pro} ${i + 1}</b><small>${T.dispo[i]}</small></span><b dir="ltr">${p} MRU</b><button data-o="${i}">${T.choisir}</button></div>`, o), i * 420)); }, 1700); };
+    const envoyer = () => { const o = c.querySelector('.offres'); c.querySelector('.envoi').disabled = true; o.innerHTML = `<p class="radar"><i></i><i></i><i></i>${T.cherche}</p>`; 
+      M.dans(() => { o.innerHTML = ''; [0, 1, 2].forEach(i => M.dans(() => el(`<div class="offre"><span class="rond">${T.metiers[k][0]}</span><span><b>${T.pro} ${i + 1}</b><small>${T.dispo[i]}</small></span><button data-o="${i}">${T.choisir}</button></div>`, o), i * 420)); }, 1700); };
     c.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) { k = +b.dataset.k; depart(); } else if (b.classList.contains('envoi')) envoyer(); else if (b.dataset.o) { M.stop(); c.querySelector('.offres').innerHTML = `<p class="choisi"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="19" fill="#1fae95"/><path d="M11 21l6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><b>${T.choisi} ${T.pro} ${+b.dataset.o + 1}</b><button class="re">${T.refaire}</button></p>`; } else if (b.classList.contains('re')) depart(); };
     depart(); return M.stop;
   },

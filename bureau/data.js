@@ -6,7 +6,7 @@ export const PHOTO = 'bureau/img/moi.webp';   // la photo de Hama ; vide, les in
 // le portrait rond, ou les initiales tant qu'il n'y a pas de photo
 export const rond = (cl = '') => PHOTO ? `<img class="rond moi ${cl}" src="${PHOTO}" alt="Hama Sidi Jekani">` : `<span class="rond moi ${cl}">HS</span>`;
 const P = [
-  { id: 'lkarne', nom: "L'karne", c: '#0a5c41', icone: 'bureau/img/ic-lkarne.webp', url: GH + '/lkarne', tete: ['lk-accueil', 'lk-clients'], vues: ['lk-accueil', 'lk-clients', 'lk-activite', 'lk-accueil-arabe'] },
+  { id: 'lkarne', nom: "L'karne", c: '#0a5c41', icone: 'bureau/img/ic-lkarne.webp', tete: ['lk-accueil', 'lk-clients'], vues: ['lk-accueil', 'lk-clients', 'lk-activite', 'lk-accueil-arabe'] },
   { id: 'medinaty', nom: 'Medinaty', c: '#1d4fd0', icone: 'bureau/img/ic-medinaty.webp', url: 'medinaty.html', tete: ['md-mobile-accueil', 'md-mobile-signaler'], vues: ['md-mobile-bienvenue', 'md-mobile-accueil', 'md-mobile-signaler', 'md-tableau-de-bord', 'md-reclamations', 'md-carte'] },
   { id: 'mawjoud', nom: 'Mawjoud', c: '#1a3b58', icone: 'bureau/img/ic-mawjoud.webp', tete: ['mj-annuaire', 'mj-fiche'], vues: ['mj-annuaire', 'mj-arabe', 'mj-fiche'] },
   { id: 'hospa', nom: 'Hospa', c: '#0b5f8f', icone: 'bureau/img/ic-hospa.webp', large: 'hs-tableau-de-bord', vues: ['hs-connexion', 'hs-tableau-de-bord', 'hs-rendez-vous', 'hs-medecin', 'hs-medicaments'] }
