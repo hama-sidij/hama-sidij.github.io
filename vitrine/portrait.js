@@ -5,9 +5,11 @@ const N = 190, D = 9.2, L = 4;                                                //
 export async function portrait(racine, arriere, cam) {   // racine et arriere : ce qui reste collé à la caméra, devant et derrière les couches
   const im = new Image(); im.src = 'vitrine/portrait.webp'; await im.decode(); const NH = im.height, c = document.createElement('canvas'); c.width = N; c.height = NH;
   const k = c.getContext('2d', { willReadFrequently: true }); k.drawImage(im, 0, 0, N, NH); const X = k.getImageData(0, 0, N, NH).data, haut = L * NH / N;
+  // le relief suit une image adoucie : les détails fins (lunettes, yeux) ne dispersent pas les points
+  const lu = (x, y) => { let s = 0, n = 0; for (let j = Math.max(0, y - 3); j <= Math.min(NH - 1, y + 3); j++) for (let i = Math.max(0, x - 3); i <= Math.min(N - 1, x + 3); i++) { const o = (j * N + i) * 4; if (X[o + 3] < 130) continue; s += X[o] * .3 + X[o + 1] * .59 + X[o + 2] * .11; n++; } return s / n / 255; };
   const nuit = new T.Color('#101a4a'), q = new T.Color(), P = [], C = [], A = [], U = [], G = [], al = hasard(7);
   for (let y = 0; y < NH; y++) for (let x = 0; x < N; x++) { const o = (y * N + x) * 4; if (X[o + 3] < 130) continue; const l = (X[o] * .3 + X[o + 1] * .59 + X[o + 2] * .11) / 255, u = x / N, v = y / NH, e = Math.min(1, l / .92) ** .9, g = (u - .18) * 1.05 + (v - .1) * .35;
-    degrade(q, g).lerp(nuit, (1 - e) ** 2.4 * .5); P.push((u - .5) * L, (.5 - v) * haut, (l - .4) * .55); C.push(q.r, q.g, q.b); A.push(.42 + .82 * (1 - e)); U.push(u - .5, .5 - v, al()); G.push(g); }
+    degrade(q, g).lerp(nuit, (1 - e) ** 2.4 * .5); P.push((u - .5) * L, (.5 - v) * haut, (lu(x, y) - .4) * .4); C.push(q.r, q.g, q.b); A.push(.42 + .82 * (1 - e)); U.push(u - .5, .5 - v, al()); G.push(g); }
   // quelques points s'envolent sur le bord
   for (let i = 0, n = A.length; i < 1500; i++) { const j = al() * n | 0; if (P[j * 3] < .5) continue; const d = al() ** 2 * 2.2; P.push(P[j * 3] + d * 1.1, P[j * 3 + 1] + d * .55 * (al() + .1), P[j * 3 + 2] + (al() - .5) * d); C.push(C[j * 3], C[j * 3 + 1], C[j * 3 + 2]); A.push(.55 * (1 - d / 2.6)); U.push(al() - .5, al() - .5, al()); G.push(G[j]); }
   // chaque point reçoit sa place dans le nom et sur une couche ; les couleurs restent rangées de gauche à droite
@@ -40,7 +42,7 @@ export async function portrait(racine, arriere, cam) {   // racine et arriere : 
   racine.add(points); arriere.add(fond); const v = new T.Vector3(); let te = 0, pos = new T.Vector2(), ech = 1, VH = 1, VL = 1, mi = new T.Matrix4();
   return {
     // place : R = largeur / hauteur, b = bas du texte sur téléphone (0 à 1), px = hauteur en points d'écran
-    placer({ R, tan, haut: h, b, px, dpr, sens }) { VH = D * tan; VL = VH * R; if (h) { const libre = VH * (1 - b); ech = Math.max(VL * 1.49 / L, libre * 1.02 / haut); pos.set(0, VH * (.5 - b) - haut * ech / 2 - VH * .012); } else { ech = VH * .243 * Math.min(1, .55 + R * .3); pos.set(VL * (R < 1.45 ? .29 : .262) * sens, Math.min(-VH * .075, haut * ech / 2 - VH * .5)); }
+    placer({ R, tan, haut: h, b, px, dpr, sens }) { VH = D * tan; VL = VH * R; if (h) { const libre = VH * (1 - b); ech = Math.max(VL * 1.49 / L, libre * 1.02 / haut); pos.set(0, VH * (.5 - b) - haut * ech / 2 - VH * .012); } else { ech = VH * .243 * Math.min(1, .55 + R * .3); pos.set(VL * (R < 1.45 ? .29 : .262) * sens, Math.min(-VH * .075, haut * ech / 2 - VH * .535)); }
       points.position.set(pos.x, pos.y, -D); points.scale.setScalar(ech); u.px.value = px / tan * L * ech / N * 1.12; u.fin.value = (h ? 1.75 : 2.3) * dpr * D / u.px.value; uf.r.value = R; uf.sens.value = sens;
       u.tn.value.set(-pos.x / ech, (VH * .02 - pos.y) / ech, Math.min(VL * .88, VH * 1.5) / ech, 0); },
     // le premier téléphone, vu de la caméra : c'est là que les points se rassemblent
